@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Movie": {
+      "title": "Movie",
+      "description": "A cinematic movie or series entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "originalTitle": { "type": "string" },
+        "description": { "type": "string" },
+        "year": { "type": "integer" },
+        "ratingCount": { "type": "integer" },
+        "ratingAverage": { "type": "number" },
+        "genres": { "type": "array", "items": { "type": "string" } },
+        "posterUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "trailerUrl": { "type": "string" },
+        "duration": { "type": "string" },
+        "type": { "type": "string", "enum": ["movie", "series"] },
+        "isTranslated": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "year", "genres", "posterUrl", "bannerUrl", "type"]
+    }
+  },
+  "firestore": {
+    "/movies/{movieId}": {
+      "schema": "Movie",
+      "description": "Collection of all movies and series."
+    }
+  }
+}
